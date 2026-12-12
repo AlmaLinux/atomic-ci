@@ -21,6 +21,10 @@ inputs:
   image-tag:
     description: The tag for the image
     required: true
+  tag-suffix:
+    description: Suffix for the names of the artifacts, when several versions of one image are built in the same run
+    required: false
+    default: ""
   image-description:
     description: A description of the image
     required: true
@@ -237,7 +241,7 @@ runs:
         VERSION: ${{ steps.check.outputs.version }}
         PRETTY: ${{ steps.check.outputs.redhat-version-id }}
         CHANGELOG_SNIPPET: ${{ inputs.changelog-snippet }}
-        CHANGELOG: /tmp/changelog-${{ inputs.image-name }}-${{ env.CLEAN_ARCH }}.txt
+        CHANGELOG: /tmp/changelog-${{ inputs.image-name }}${{ inputs.tag-suffix }}-${{ env.CLEAN_ARCH }}.txt
         INFO_LABEL: dev.hhd.rechunk.info # Kept from hhd-dev/rechunk, so we can compare against older images
         IMAGE_NAME: ${{ inputs.image-name }}
         PLATFORM: ${{ inputs.platform }}
@@ -442,7 +446,7 @@ runs:
     - name: Upload ChangeLog
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: changelog-${{ inputs.image-name }}-${{ env.CLEAN_ARCH }}
+        name: changelog-${{ inputs.image-name }}${{ inputs.tag-suffix }}-${{ env.CLEAN_ARCH }}
         retention-days: 1
         if-no-files-found: error
         path: |
@@ -513,7 +517,7 @@ runs:
     - name: Upload Output Artifacts
       uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
       with:
-        name: ${{ inputs.image-name }}_${{ env.CLEAN_ARCH }}
+        name: ${{ inputs.image-name }}${{ inputs.tag-suffix }}_${{ env.CLEAN_ARCH }}
         retention-days: 1
         if-no-files-found: error
         path: |
