@@ -15,6 +15,10 @@ inputs:
   image-tag:
     description: The tag for the image
     required: true
+  tag-suffix:
+    description: Suffix for the tags and the names of the artifacts, when several versions of one image are built in the same run
+    required: false
+    default: ""
   REGISTRY:
     description: The container registry URL (e.g., "registry.example.com")
     required: true
@@ -55,7 +59,7 @@ runs:
     - name: Fetch Build Outputs
       uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
       with:
-        pattern: ${{ inputs.image-name }}_*
+        pattern: ${{ inputs.image-name }}${{ inputs.tag-suffix }}_*
         merge-multiple: true
         path: /tmp/artifacts
 
@@ -94,8 +98,8 @@ runs:
       with:
         tags: |
           type=raw,value=${{ inputs.image-tag }}
-          type=sha,enable={{is_default_branch}}
-          type=ref,event=pr
+          type=sha,enable={{is_default_branch}},suffix=${{ inputs.tag-suffix }}
+          type=ref,event=pr,suffix=${{ inputs.tag-suffix }}
 
     - name: Create Manifest
       id: create-manifest

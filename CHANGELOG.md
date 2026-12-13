@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+No changes required.
+
+- New `tag-suffix` input for `build-image.yml`, to build several versions of one image (for example
+  on AlmaLinux and on AlmaLinux Kitten) in the same workflow run.
+
 ## v13
 
 ⚠️ **This version has breaking changes.** Your workflows stop working until you make the

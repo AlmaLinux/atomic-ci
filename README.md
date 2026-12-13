@@ -78,6 +78,7 @@ tags like `latest` once the image has been tested.
 | `image-path` | no | repository owner | Path of the image in the registry |
 | `platforms` | no | `amd64,arm64` | Comma-separated list of platforms to build |
 | `variant` | no | | Variant of the image, passed to the build as `VARIANT` |
+| `tag-suffix` | no | | Suffix for the tags and artifacts of the build (for example `-kitten`), to build several versions of one image in the same run. Builds of one image without it cancel each other and overwrite each other's tags |
 | `upstream-public-key` | no | | Path to the public key of the base image. If set, its signature is verified before building |
 | `generate-sbom` | no | `false` | Generate an SBOM of the image |
 | `changelog-snippet` | no | kernel, systemd, glibc and bootc versions | Text to include in the changelog. `<version:PACKAGE>` and `<relver:PACKAGE>` are replaced with the version of a package, without and with its release |
